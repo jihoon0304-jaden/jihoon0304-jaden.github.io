@@ -14,15 +14,17 @@
 <meta property="og:description" content="과거 1,200회 당첨번호 패턴 분석 기반 AI 추천. 무료 서비스.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jihoon0304-jaden.github.io/">
-
-  <title>AI 로또 분석기 - 과거 당첨 패턴 기반 AI 번호 추천</title>
-<meta name="naver-site-verification" content="967055d520087275de56521d2bff8fd712bfbbee" />
-<meta name="description" content="1,200회 로또 당첨번호 패턴 분석 기반 AI 번호 추천. S/A/B/C 등급 패턴으로 검증된 번호를 생성합니다. 무료 서비스.">
-<meta name="keywords" content="로또,로또번호,로또추천,AI로또,로또분석,로또패턴,번호생성기,로또번호추천,로또당첨">
-<meta property="og:title" content="AI 로또 분석기 - 패턴 기반 번호 추천">
-<meta property="og:description" content="과거 1,200회 당첨번호 패턴 분석 기반 AI 추천. 무료 서비스.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jihoon0304-jaden.github.io/lotto2/">
+<meta property="og:image" content="https://jihoon0304-jaden.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 로또 분석기 - 과거 당첨 패턴 기반 번호 추천">
+<meta property="og:site_name" content="AI 로또 분석기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 로또 분석기 - 패턴 기반 번호 추천">
+<meta name="twitter:description" content="과거 1,200회 당첨번호 패턴 분석 기반 AI 추천. 무료 서비스.">
+<meta name="twitter:image" content="https://jihoon0304-jaden.github.io/og-image.png">
+<link rel="canonical" href="https://jihoon0304-jaden.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B1%3C/text%3E%3C/svg%3E">
 
 <script src="lotto_data.js"></script>
 <style>
@@ -347,6 +349,52 @@ body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0a0a1a;col
   z-index: 100001;
 }
 
+/* ===== 고정수/제외수 · 정밀 필터 ===== */
+.opt-filter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:12px;margin-bottom:10px}
+.opt-filter-title{font-size:13px;font-weight:700;color:#fff}
+.opt-filter-desc{font-size:10px;color:#777;margin-top:3px;line-height:1.5}
+.toggle-btn{border:none;border-radius:20px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;background:#333;color:#888;min-width:60px;transition:all .2s}
+.toggle-btn.on{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 0 12px rgba(16,185,129,.5)}
+.mode-tabs{display:flex;gap:6px;margin-bottom:10px}
+.mode-tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #2a2a4a;background:#0f0f22;color:#888;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.mode-tab.active{background:#1e1e3a;color:#fff}
+.mode-tab.active.fixed-mode{color:#fbbf24;border-color:#fbbf24}
+.mode-tab.active.exclude-mode{color:#f87171;border-color:#f87171}
+.num-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-bottom:10px}
+.num-cell{aspect-ratio:1/1;border-radius:9px;border:1px solid #2a2a4a;background:#0f0f22;color:#aaa;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .12s}
+.num-cell:active{transform:scale(.92)}
+.num-cell.fixed{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-color:#fbbf24;color:#1a1a2e;box-shadow:0 0 8px rgba(251,191,36,.5)}
+.num-cell.excluded{background:#3b0d0d;border-color:#7f1d1d;color:#f87171;text-decoration:line-through}
+.opt-hint{font-size:10px;color:#666;text-align:center;margin-bottom:8px;line-height:1.5;min-height:15px}
+.opt-actions{display:flex;gap:6px}
+.opt-reset{background:#1e1e3a;color:#aaa}
+.opt-summary{font-size:10px;color:#a78bfa;text-align:center;margin-bottom:8px}
+/* ===== 조합 분석 요약 ===== */
+.combo-wrap{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+.stat-chip{font-size:10px;background:#0a0a1a;border:1px solid #1e1e3a;border-radius:7px;padding:4px 7px;color:#ccc;white-space:nowrap}
+.stat-chip b{color:#667eea;font-weight:700;margin-right:4px}
+.stat-chip .h{color:#fca5a5}
+.stat-chip .w{color:#fcd34d}
+.stat-chip .c{color:#93c5fd}
+/* ===== 5게임 결과 ===== */
+.game-card{background:#141428;border:1px solid #24244a;border-radius:12px;padding:12px;margin-bottom:10px}
+.game-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px}
+.game-no{font-size:12px;font-weight:800;color:#a78bfa}
+.game-balls{display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
+.game-balls .ball{width:34px;height:34px;font-size:13px}
+.game-meta{font-size:10px;color:#888;text-align:center;margin-top:4px;line-height:1.6}
+.game-proof-toggle{font-size:11px;color:#667eea;text-align:center;cursor:pointer;padding:6px 0 2px}
+.game-proof{display:none;margin-top:6px}
+.game-proof.open{display:block}
+.game-proof .proof-item{font-size:11px}
+.game-actions{display:flex;gap:6px;margin-top:8px}
+.game-actions .btn{padding:8px;font-size:11px}
+.multi-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.multi-actions .btn{font-size:12px;padding:11px 6px}
+.btn-save-all{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn-share-kakao{background:#FEE500;color:#000}
+.btn-kakao-share{background:#FEE500;color:#000}
+.ai-btn-5{background:linear-gradient(135deg,#10b981,#059669) !important;margin-top:8px}
 </style>
 </head>
 <body>
@@ -409,7 +457,7 @@ body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0a0a1a;col
  <div id="countdownBar" style="background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #667eea;border-radius:12px;padding:14px;margin-bottom:12px;text-align:center">
   <div style="font-size:11px;color:#888;margin-bottom:4px" id="countdownRound"></div>
   <div id="countdownTimer" style="font-size:22px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,#667eea,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent"></div>
-  <div style="font-size:10px;color:#555;margin-top:4px">매주 토요일 오후 8시 45분 추첨</div>
+  <div style="font-size:10px;color:#555;margin-top:4px">매주 토요일 오후 8시 35분 추첨</div>
 </div> 
  <div id="syncStatus" class="sync-bar">⏳ 데이터 로딩중...</div>
   <div id="matchAlert"></div>
@@ -430,6 +478,29 @@ body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0a0a1a;col
     <div class="card-title"><span class="icon">🎯</span> 등급별 패턴 선택</div>
     <p style="color:#666;font-size:11px;margin-bottom:10px">원하는 등급을 선택하면 해당 패턴의 번호를 생성합니다</p>
     <div id="patternSelect" class="pattern-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title collapsible open" onclick="toggleSection('optionBody',this)"><span class="icon">⚙️</span> 고정수 / 제외수 · 정밀 통계 필터</div>
+    <div id="optionBody" class="collapse-body open">
+      <div class="opt-filter-row">
+        <div>
+          <div class="opt-filter-title">🎚️ 정밀 통계 필터</div>
+          <div class="opt-filter-desc">총합 100~175 · 홀짝 균형 · 고저 균형 · 3연속 금지 · 구간/끝수 쏠림 방지</div>
+        </div>
+        <button type="button" id="filterToggleBtn" class="toggle-btn on" onclick="togglePrecisionFilter()">ON</button>
+      </div>
+      <div class="mode-tabs">
+        <button type="button" id="modeFixed" class="mode-tab active fixed-mode" onclick="setNumMode('fixed')">📌 고정수 0/5</button>
+        <button type="button" id="modeExclude" class="mode-tab" onclick="setNumMode('exclude')">🚫 제외수 0/35</button>
+      </div>
+      <div id="numGrid" class="num-grid"></div>
+      <div id="numHint" class="opt-hint">번호를 눌러 고정수를 선택하세요 (최대 5개, 추천 번호에 반드시 포함)</div>
+      <div id="pickSummary" class="opt-summary">정밀 필터 ON</div>
+      <div class="opt-actions">
+        <button type="button" class="btn opt-reset" onclick="resetNumberPicks()">↺ 전체 초기화</button>
+      </div>
+    </div>
   </div>
 
   <div id="recommendResult"></div>
@@ -913,7 +984,7 @@ function showScoreboard(){
 // ============ AI 카드 ============
 function showAITopCard(){
   decideAITarget();
-  document.getElementById('aiTopCard').innerHTML='<div class="ai-top-card"><div class="ai-top-inner"><h3>🤖 AI 이번 주 최적 패턴</h3><div class="ai-reason">'+aiReason+'</div><div style="font-size:24px;font-weight:800;color:#fbbf24;margin:8px 0">'+aiTargetGrade+' 등급</div><button class="ai-btn" onclick="selectGrade(\'AI\')">🚀 AI 최적 번호 받기</button></div></div>';
+  document.getElementById('aiTopCard').innerHTML='<div class="ai-top-card"><div class="ai-top-inner"><h3>🤖 AI 이번 주 최적 패턴</h3><div class="ai-reason">'+aiReason+'</div><div style="font-size:24px;font-weight:800;color:#fbbf24;margin:8px 0">'+aiTargetGrade+' 등급</div><button class="ai-btn" onclick="selectGrade(\'AI\')">🚀 AI 최적 1게임 받기</button><button class="ai-btn ai-btn-5" onclick="selectGrade5(\'AI\')">🎟️ 5게임(1장) 한 번에 받기</button><div style="font-size:10px;color:#777;margin-top:8px">5게임 = 1장 · 고정수/제외수와 정밀 필터가 함께 적용됩니다</div></div></div>';
 }
 
 // ============ 등급 선택 ============
@@ -934,80 +1005,218 @@ function showPatternSelect(){
   for(var i=0;i<grades.length;i++){
     var info=grades[i];
     var gi=gradeInfo[info.g]||{count:0};
-    html+='<div class="pattern-card" onclick="selectGrade(\''+info.g+'\')"><div class="grade" style="color:'+info.color+'">'+info.emoji+' '+info.g+'</div><div class="desc">'+info.desc+'</div><div class="count">'+gi.count+'회 출현</div></div>';
+    html+='<div class="pattern-card" onclick="selectGrade(\''+info.g+'\')"><div class="grade" style="color:'+info.color+'">'+info.emoji+' '+info.g+'</div><div class="desc">'+info.desc+'</div><div class="count">'+gi.count+'회 출현</div><button type="button" class="card5-btn" onclick="event.stopPropagation();selectGrade5(\''+info.g+'\')">🎟️ 5게임</button></div>';
   }
+  html+='<div style="grid-column:1/3;font-size:10px;color:#666;text-align:center;margin-top:4px;line-height:1.6">카드를 누르면 1게임, <b style="color:#a78bfa">🎟️ 5게임</b>을 누르면 1장(5게임)을 한 번에 추천합니다</div>';
   document.getElementById('patternSelect').innerHTML=html;
 }
 
 // ============ 번호 생성 ============
 function selectGrade(grade){
   var targetGrade = (grade==='AI') ? aiTargetGrade : grade;
-  generateByGrade(targetGrade, grade==='AI');
+  generateByGrade(targetGrade, grade==='AI', 1);
+}
+function selectGrade5(grade){
+  var targetGrade = (grade==='AI') ? aiTargetGrade : grade;
+  generateByGrade(targetGrade, grade==='AI', 5);
 }
 
-function generateByGrade(targetGrade, isAI){
+function generateByGrade(targetGrade, isAI, gameCount){
+  gameCount = gameCount || 1;
   var targetPatterns=[];
   for(var i=0;i<patternRanking.length;i++){
     if(patternRanking[i].grade===targetGrade) targetPatterns.push(patternRanking[i]);
   }
   if(targetPatterns.length===0){showToast('해당 등급 패턴이 없습니다');return;}
-  var freq=getFrequency();
-  var best=null,bestScore=-1,bestInfo=null;
-  var attempts=0,maxAttempts=10000;
-  while(attempts<maxAttempts){
-    attempts++;
-    var nums=generateCandidate(freq);
-    if(isAlreadyWon(nums)) continue;
-    var numsSorted=nums.slice().sort(function(a,b){return a-b;});
-    var m3=0,m4=0,m5=0;
-    var proofs=[];
-    for(var j=0;j<allData.length;j++){
-      var past=allData[j].numbers.slice().sort(function(a,b){return a-b;});
-      var matched=[];
-      for(var k=0;k<numsSorted.length;k++){
-        for(var l=0;l<past.length;l++){
-          if(numsSorted[k]===past[l]){matched.push(numsSorted[k]);break;}
-        }
-      }
-      if(matched.length===3){m3++;proofs.push({round:allData[j].round,prize:'5등',matched:matched.slice(),all:past});}
-      if(matched.length===4){m4++;proofs.push({round:allData[j].round,prize:'4등',matched:matched.slice(),all:past});}
-      if(matched.length>=5){m5++;proofs.push({round:allData[j].round,prize:'3등',matched:matched.slice(),all:past});}
-    }
-    var key=groupKey(m3,m4,m5);
-    var foundPattern=null;
-    for(var p=0;p<patternRanking.length;p++){
-      if(patternRanking[p].key===key){foundPattern=patternRanking[p];break;}
-    }
-    if(foundPattern && foundPattern.grade===targetGrade){
-      var score=foundPattern.count;
-      if(score>bestScore){bestScore=score;best=nums;bestInfo={m3:m3,m4:m4,m5:m5,key:key,grade:foundPattern.grade,patternCount:foundPattern.count,proofs:proofs,found:foundPattern};}
-      if(attempts>500 && best) break;
-    }
+  if(allData.length===0){showToast('데이터 로딩중입니다. 잠시 후 다시 시도해주세요');return;}
+  var conflict=fixedConflictReason();
+  if(precisionFilterOn && conflict){
+    showToast('⚠️ '+conflict+' 고정수나 필터를 조정해주세요');
+    return;
   }
-  if(!best){showToast('번호 생성 실패 - 다시 시도해주세요');return;}
-  showResult(best,bestInfo,isAI);
+  var impossible=filterImpossibleReason();
+  if(impossible){
+    showToast('⚠️ '+impossible+' 고정수·제외수를 조정하거나 필터를 잠시 꺼보세요');
+    return;
+  }
+  var freq=getFrequency();
+  var games=[];
+  for(var g=0;g<gameCount;g++){
+    var found=findOneGame(targetGrade,freq,games);
+    if(found.error){
+      if(found.error==='pool'){
+        showToast('⚠️ 제외수가 너무 많아 6개를 채울 수 없습니다. 제외수를 줄여주세요');
+      } else if(found.error==='filter'){
+        showToast('⚠️ 정밀 통계 필터를 만족하는 조합을 찾지 못했어요. 고정수·제외수를 조정하거나 필터를 잠시 꺼보세요');
+      } else {
+        showToast('⚠️ 조건에 맞는 번호를 찾지 못했어요. 다시 시도해주세요');
+      }
+      if(games.length===0) return;
+      break;
+    }
+    games.push(found);
+  }
+  if(games.length===0) return;
+  if(gameCount>1){
+    showMultiResult(games, isAI?'AI 최적 추천':(targetGrade+'등급'), isAI, targetGrade);
+  } else {
+    showResult(games[0].nums, games[0].info, isAI);
+  }
 }
 
-function generateCandidate(freq){
-  var nums={};var count=0;
-  var sorted=freq.slice().sort(function(a,b){return b.count-a.count;});
-  var hot=[],warm=[],cold=[];
-  for(var i=0;i<sorted.length;i++){
-    if(i<15)hot.push(sorted[i].num);
-    else if(i<30)warm.push(sorted[i].num);
-    else cold.push(sorted[i].num);
+// ============ 정밀 통계 필터 ============
+var precisionFilterOn = true;
+var fixedNumbers = [];
+var excludedNumbers = [];
+var numSelectMode = 'fixed';
+var MAX_FIXED = 5;
+var MAX_EXCLUDED = 35;
+var lastGames = [];
+var numClassCache = {};
+var drawMasks = null;
+var wonKeySet = null;
+var patternByKey = null;
+var patternByKeyCount = -1;
+
+function comboAnalysis(nums){
+  var s=nums.slice().sort(function(a,b){return a-b;});
+  var sum=0,odd=0,low=0;
+  for(var i=0;i<s.length;i++){
+    sum+=s[i];
+    if(s[i]%2===1) odd++;
+    if(s[i]<=22) low++;
   }
-  var result=[];
+  var maxRun=1,run=1,pairs=0;
+  for(var i=1;i<s.length;i++){
+    if(s[i]===s[i-1]+1){
+      run++;
+      if(run===2) pairs++;
+      if(run>maxRun) maxRun=run;
+    } else run=1;
+  }
+  var sec=[0,0,0,0,0],secMax=0;
+  for(var i=0;i<s.length;i++){
+    var idx = s[i]<=10?0:(s[i]<=20?1:(s[i]<=30?2:(s[i]<=40?3:4)));
+    sec[idx]++;
+    if(sec[idx]>secMax) secMax=sec[idx];
+  }
+  var lastCount={},lastMax=0;
+  for(var i=0;i<s.length;i++){
+    var d=s[i]%10;
+    lastCount[d]=(lastCount[d]||0)+1;
+    if(lastCount[d]>lastMax) lastMax=lastCount[d];
+  }
+  return {sum:sum, odd:odd, even:s.length-odd, low:low, high:s.length-low,
+          maxRun:maxRun, pairs:pairs, secMax:secMax, lastMax:lastMax, sections:sec, sorted:s};
+}
+
+function passesPrecisionFilter(nums){
+  var a=comboAnalysis(nums);
+  if(a.sum<100||a.sum>175) return false;   // 총합 100~175
+  if(a.odd<2||a.odd>4) return false;       // 홀:짝 = 2:4 / 3:3 / 4:2
+  if(a.low<2||a.low>4) return false;       // 저:고 = 2:4 / 3:3 / 4:2 (저 1~22)
+  if(a.maxRun>=3) return false;            // 3연속 이상 금지
+  if(a.pairs>1) return false;              // 2연속은 1쌍까지만
+  if(a.secMax>=4) return false;            // 10단위 구간 한 곳에 4개 이상 금지
+  if(a.lastMax>=3) return false;           // 동일 끝수 3개 이상 금지
+  return true;
+}
+
+// 고정수만으로 이미 불가능한 조합이면 안내 문구를 돌려준다
+function fixedConflictReason(){
+  if(fixedNumbers.length===0) return '';
+  var a=comboAnalysis(fixedNumbers);
+  if(a.sum>175) return '고정수 합계가 이미 '+a.sum+'으로 총합 상한(175)을 넘습니다.';
+  if(a.odd>4) return '고정수에 홀수가 '+a.odd+'개라 홀짝 균형(최대 4개)을 맞출 수 없습니다.';
+  if(a.low>4) return '고정수에 저구간(1~22) 번호가 '+a.low+'개라 고저 균형(최대 4개)을 맞출 수 없습니다.';
+  if(a.maxRun>=3) return '고정수에 '+a.maxRun+'연속 번호가 들어 있습니다.';
+  if(a.secMax>=4) return '고정수가 한 구간에 '+a.secMax+'개 몰려 있습니다.';
+  if(a.lastMax>=3) return '고정수 중 끝수가 같은 번호가 '+a.lastMax+'개입니다.';
+  return '';
+}
+
+// 제외수/고정수 조합으로 필터를 맞출 수 없는 경우를 미리 찾아낸다
+function filterImpossibleReason(){
+  var k=fixedNumbers.length;
+  var avail=[];
+  for(var n=1;n<=45;n++){
+    if(excludedNumbers.indexOf(n)>=0) continue;
+    if(fixedNumbers.indexOf(n)>=0) continue;
+    avail.push(n);
+  }
+  var need=6-k;
+  if(need<0) return '고정수가 6개를 넘습니다.';
+  if(avail.length<need) return '제외수가 너무 많아 6개를 채울 수 없습니다.';
+  if(!precisionFilterOn) return '';
+  var fsum=0,odd=0,lowN=0;
+  for(var i=0;i<fixedNumbers.length;i++){
+    fsum+=fixedNumbers[i];
+    if(fixedNumbers[i]%2===1) odd++;
+    if(fixedNumbers[i]<=22) lowN++;
+  }
+  var minSum=fsum,maxSum=fsum;
+  for(var i=0;i<need;i++) minSum+=avail[i];
+  for(var i=0;i<need;i++) maxSum+=avail[avail.length-1-i];
+  if(minSum>175) return '현재 조건에서는 총합이 최소 '+minSum+'이라 상한(175)을 넘습니다.';
+  if(maxSum<100) return '현재 조건에서는 총합이 최대 '+maxSum+'이라 하한(100)에 못 미칩니다.';
+  return '';
+}
+
+// ============ 후보 생성 (고정수 포함 / 제외수 배제) ============
+function getNumClasses(freq){
+  var sorted=freq.slice().sort(function(a,b){return b.count-a.count;});
+  var cls={};
+  for(var i=0;i<sorted.length;i++){
+    cls[sorted[i].num] = i<15?'hot':(i<30?'warm':'cold');
+  }
+  return cls;
+}
+function refreshNumClasses(){
+  if(allData.length===0){ numClassCache={}; return; }
+  numClassCache=getNumClasses(getFrequency());
+}
+function numClassOf(n){ return numClassCache[n]||'cold'; }
+
+function generateCandidate(freq){
+  var excluded={},fixed={};
+  for(var i=0;i<excludedNumbers.length;i++) excluded[excludedNumbers[i]]=true;
+  for(var i=0;i<fixedNumbers.length;i++) fixed[fixedNumbers[i]]=true;
+  var cls=getNumClasses(freq);
+  var pools={hot:[],warm:[],cold:[]};
+  for(var n=1;n<=45;n++){
+    if(excluded[n]||fixed[n]) continue;
+    pools[cls[n]||'cold'].push(n);
+  }
+  var need=6-fixedNumbers.length;
+  if(need<0) return null;
+  if(pools.hot.length+pools.warm.length+pools.cold.length<need) return null;
+  var order=['hot','warm','cold'];
+  var result=fixedNumbers.slice();
   while(result.length<6){
     var r=Math.random();
-    var pool;
-    if(r<0.5)pool=hot;else if(r<0.8)pool=warm;else pool=cold;
-    var n=pool[Math.floor(Math.random()*pool.length)];
-    var dup=false;
-    for(var i=0;i<result.length;i++){if(result[i]===n){dup=true;break;}}
-    if(!dup) result.push(n);
+    var key = r<0.5?'hot':(r<0.8?'warm':'cold');
+    if(pools[key].length===0){
+      for(var k=0;k<order.length;k++){
+        if(pools[order[k]].length>0){ key=order[k]; break; }
+      }
+    }
+    var pool=pools[key];
+    if(!pool||pool.length===0) break;
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    pool.splice(pool.indexOf(pick),1);
+    result.push(pick);
   }
+  if(result.length<6) return null;
   return result.sort(function(a,b){return a-b;});
+}
+
+function isUsedGame(nums, used){
+  if(!used||used.length===0) return false;
+  var s=nums.slice().sort(function(a,b){return a-b;}).join(',');
+  for(var i=0;i<used.length;i++){
+    if(used[i].nums.slice().sort(function(a,b){return a-b;}).join(',')===s) return true;
+  }
+  return false;
 }
 
 function getFrequency(){
@@ -1025,49 +1234,310 @@ function getFrequency(){
 }
 
 function isAlreadyWon(nums){
+  if(!wonKeySet) buildWonSet();
   var s=nums.slice().sort(function(a,b){return a-b;}).join(',');
+  return !!wonKeySet[s];
+}
+function buildWonSet(){
+  wonKeySet={};
   for(var i=0;i<allData.length;i++){
-    if(allData[i].numbers.slice().sort(function(a,b){return a-b;}).join(',')===s) return true;
+    wonKeySet[allData[i].numbers.slice().sort(function(a,b){return a-b;}).join(',')]=true;
   }
-  return false;
 }
 
-// ============ 결과 표시 ============
-function showResult(nums,info,isAI){
-  var numsSorted=nums.slice().sort(function(a,b){return a-b;});
-  var topProofs=info.proofs.sort(function(a,b){
-    var o={'3등':0,'4등':1,'5등':2};
-    return (o[a.prize]||9)-(o[b.prize]||9);
-  }).slice(0,5);
-  var proofHTML='';
-  for(var i=0;i<topProofs.length;i++){
-    var p=topProofs[i];
+// ---- 회차별 비트마스크 (패턴 계산 고속화) ----
+function buildDrawMasks(){
+  drawMasks=[];
+  for(var i=0;i<allData.length;i++){
+    var ns=allData[i].numbers, lo=0, hi=0;
+    for(var k=0;k<ns.length;k++){
+      var n=ns[k]-1;
+      if(n<31) lo=lo|(1<<n); else hi=hi|(1<<(n-31));
+    }
+    drawMasks.push({lo:lo,hi:hi});
+  }
+}
+function popcount(x){
+  x=x-((x>>1)&0x55555555);
+  x=(x&0x33333333)+((x>>2)&0x33333333);
+  x=(x+(x>>4))&0x0f0f0f0f;
+  return (x*0x01010101)>>24;
+}
+function computePatternForNums(sorted){
+  if(!drawMasks) buildDrawMasks();
+  var cLo=0,cHi=0;
+  for(var k=0;k<sorted.length;k++){
+    var n=sorted[k]-1;
+    if(n<31) cLo=cLo|(1<<n); else cHi=cHi|(1<<(n-31));
+  }
+  var m3=0,m4=0,m5=0;
+  for(var j=0;j<drawMasks.length;j++){
+    var c=popcount(drawMasks[j].lo&cLo)+popcount(drawMasks[j].hi&cHi);
+    if(c===3) m3++;
+    else if(c===4) m4++;
+    else if(c>=5) m5++;
+  }
+  return {m3:m3,m4:m4,m5:m5,key:groupKey(m3,m4,m5)};
+}
+function findPatternByKey(key){
+  if(!patternByKey||patternByKeyCount!==patternRanking.length){
+    patternByKey={};
+    patternByKeyCount=patternRanking.length;
+    for(var i=0;i<patternRanking.length;i++) patternByKey[patternRanking[i].key]=patternRanking[i];
+  }
+  return patternByKey[key]||null;
+}
+function computeProofs(sorted){
+  var proofs=[];
+  for(var j=0;j<allData.length;j++){
+    var past=allData[j].numbers.slice().sort(function(a,b){return a-b;});
+    var matched=[];
+    for(var k=0;k<sorted.length;k++){
+      for(var l=0;l<past.length;l++){
+        if(sorted[k]===past[l]){matched.push(sorted[k]);break;}
+      }
+    }
+    if(matched.length===3) proofs.push({round:allData[j].round,prize:'5등',matched:matched,all:past});
+    else if(matched.length===4) proofs.push({round:allData[j].round,prize:'4등',matched:matched,all:past});
+    else if(matched.length>=5) proofs.push({round:allData[j].round,prize:'3등',matched:matched,all:past});
+  }
+  var order={'3등':0,'4등':1,'5등':2};
+  proofs.sort(function(a,b){return (order[a.prize]||9)-(order[b.prize]||9);});
+  return proofs;
+}
+
+function findOneGame(targetGrade, freq, used){
+  var attempts=0, maxAttempts=8000;
+  var t0=(new Date()).getTime();
+  var best=null, bestInfo=null, bestScore=-1;
+  var filteredOut=0;
+  while(attempts<maxAttempts){
+    attempts++;
+    var nums=generateCandidate(freq);
+    if(!nums){ return {error:'pool'}; }
+    if(precisionFilterOn && !passesPrecisionFilter(nums)){ filteredOut++; continue; }
+    if(isAlreadyWon(nums)) continue;
+    if(isUsedGame(nums, used)) continue;
+    var numsSorted=nums.slice().sort(function(a,b){return a-b;});
+    var pt=computePatternForNums(numsSorted);
+    var foundPattern=findPatternByKey(pt.key);
+    if(foundPattern && foundPattern.grade===targetGrade){
+      var score=foundPattern.count;
+      if(score>bestScore){
+        bestScore=score;
+        best={nums:numsSorted,key:pt.key,grade:foundPattern.grade};
+        bestInfo={m3:pt.m3,m4:pt.m4,m5:pt.m5,key:pt.key,grade:foundPattern.grade,patternCount:foundPattern.count,found:foundPattern};
+      }
+      if(attempts>400 && best) break;
+    }
+    if(attempts>400 && best && (new Date()).getTime()-t0>800) break;
+    if((new Date()).getTime()-t0>2500) break;
+  }
+  if(!best){
+    return {error:(precisionFilterOn && filteredOut===attempts)?'filter':'pattern'};
+  }
+  bestInfo.proofs=computeProofs(best.nums);
+  return {nums:best.nums, info:bestInfo};
+}
+
+// ============ 고정수 / 제외수 UI ============
+function renderNumGrid(){
+  var el=document.getElementById('numGrid');
+  if(!el) return;
+  var html='';
+  for(var n=1;n<=45;n++){
+    var cls='num-cell';
+    if(fixedNumbers.indexOf(n)>=0) cls+=' fixed';
+    else if(excludedNumbers.indexOf(n)>=0) cls+=' excluded';
+    html+='<button type="button" class="'+cls+'" onclick="toggleNum('+n+')">'+n+'</button>';
+  }
+  el.innerHTML=html;
+  var mf=document.getElementById('modeFixed'), me=document.getElementById('modeExclude');
+  if(mf){
+    mf.textContent='📌 고정수 '+fixedNumbers.length+'/'+MAX_FIXED;
+    mf.className='mode-tab'+(numSelectMode==='fixed'?' active fixed-mode':'');
+  }
+  if(me){
+    me.textContent='🚫 제외수 '+excludedNumbers.length+'/'+MAX_EXCLUDED;
+    me.className='mode-tab'+(numSelectMode==='exclude'?' active exclude-mode':'');
+  }
+  var hint=document.getElementById('numHint');
+  if(hint){
+    if(numSelectMode==='fixed'){
+      hint.textContent = fixedNumbers.length
+        ? '고정수: '+fixedNumbers.join(', ')+' · 다시 누르면 해제됩니다'
+        : '번호를 눌러 고정수를 선택하세요 (최대 '+MAX_FIXED+'개, 추천 번호에 반드시 포함)';
+    } else {
+      hint.textContent = excludedNumbers.length
+        ? '제외수: '+excludedNumbers.join(', ')+' · 다시 누르면 해제됩니다'
+        : '번호를 눌러 제외수를 선택하세요 (최대 '+MAX_EXCLUDED+'개, 추천에서 제외)';
+    }
+  }
+  var fb=document.getElementById('filterToggleBtn');
+  if(fb){
+    fb.textContent=precisionFilterOn?'ON':'OFF';
+    fb.className='toggle-btn'+(precisionFilterOn?' on':'');
+  }
+  var sum=document.getElementById('pickSummary');
+  if(sum){
+    var parts=[];
+    if(fixedNumbers.length) parts.push('고정수 '+fixedNumbers.length+'개');
+    if(excludedNumbers.length) parts.push('제외수 '+excludedNumbers.length+'개');
+    if(precisionFilterOn) parts.push('정밀 필터 ON');
+    sum.textContent = parts.length ? parts.join(' · ') : '조건 없음';
+  }
+}
+function toggleNum(n){
+  if(numSelectMode==='fixed'){
+    var i=fixedNumbers.indexOf(n);
+    if(i>=0){ fixedNumbers.splice(i,1); }
+    else {
+      if(fixedNumbers.length>=MAX_FIXED){ showToast('고정수는 최대 '+MAX_FIXED+'개까지 선택할 수 있습니다'); return; }
+      var ei=excludedNumbers.indexOf(n);
+      if(ei>=0) excludedNumbers.splice(ei,1);
+      fixedNumbers.push(n);
+      fixedNumbers.sort(function(a,b){return a-b;});
+    }
+  } else {
+    var j=excludedNumbers.indexOf(n);
+    if(j>=0){ excludedNumbers.splice(j,1); }
+    else {
+      if(excludedNumbers.length>=MAX_EXCLUDED){ showToast('제외수는 최대 '+MAX_EXCLUDED+'개까지 선택할 수 있습니다'); return; }
+      var fi=fixedNumbers.indexOf(n);
+      if(fi>=0) fixedNumbers.splice(fi,1);
+      excludedNumbers.push(n);
+      excludedNumbers.sort(function(a,b){return a-b;});
+    }
+  }
+  renderNumGrid();
+}
+function setNumMode(mode){ numSelectMode=mode; renderNumGrid(); }
+function togglePrecisionFilter(){
+  precisionFilterOn=!precisionFilterOn;
+  renderNumGrid();
+  showToast(precisionFilterOn?'정밀 통계 필터 ON · 균형 잡힌 조합만 추천합니다':'정밀 통계 필터 OFF · 모든 조합을 추천합니다');
+}
+function resetNumberPicks(){
+  fixedNumbers=[]; excludedNumbers=[];
+  renderNumGrid();
+  showToast('고정수·제외수를 초기화했습니다');
+}
+
+// ============ 조합 분석 요약 ============
+function comboSummaryHTML(nums){
+  var a=comboAnalysis(nums);
+  var cls={hot:0,warm:0,cold:0};
+  for(var i=0;i<nums.length;i++){ cls[numClassOf(nums[i])]++; }
+  var consec = a.pairs>0 ? a.pairs+'쌍' : '없음';
+  var html='<div class="combo-wrap">';
+  html+='<span class="stat-chip"><b>총합</b>'+a.sum+'</span>';
+  html+='<span class="stat-chip"><b>홀:짝</b>'+a.odd+':'+a.even+'</span>';
+  html+='<span class="stat-chip"><b>저:고</b>'+a.low+':'+a.high+'</span>';
+  html+='<span class="stat-chip"><b>연속수</b>'+consec+'</span>';
+  html+='<span class="stat-chip"><b>Hot/Warm/Cold</b><span class="h">'+cls.hot+'</span>/<span class="w">'+cls.warm+'</span>/<span class="c">'+cls.cold+'</span></span>';
+  if(precisionFilterOn) html+='<span class="stat-chip" style="border-color:#065f46;color:#34d399">정밀필터 통과 ✔</span>';
+  html+='</div>';
+  return html;
+}
+
+function compactProofHTML(proofs, limit){
+  var list=(proofs||[]).slice(0,limit||5);
+  var html='';
+  for(var i=0;i<list.length;i++){
+    var p=list[i];
     var matchedStr='';
     for(var j=0;j<p.matched.length;j++){
       if(j>0) matchedStr+=', ';
       matchedStr+='<b style="color:#fbbf24">'+p.matched[j]+'</b>';
     }
-    proofHTML+='<div class="proof-item"><span class="proof-round">'+p.round+'회</span> <span class="proof-match">'+p.prize+'</span> 당첨번호 ['+p.all.join(', ')+'] 중 일치: '+matchedStr+'</div>';
+    html+='<div class="proof-item"><span class="proof-round">'+p.round+'회</span> <span class="proof-match">'+p.prize+'</span> 당첨번호 ['+p.all.join(', ')+'] 중 일치: '+matchedStr+'</div>';
   }
+  if(!html) html='<div class="proof-item" style="color:#666">근거 자료 없음</div>';
+  return html;
+}
+
+function toggleGameProof(i){
+  var el=document.getElementById('gameProof_'+i);
+  if(el) el.classList.toggle('open');
+}
+
+// ============ 결과 표시 ============
+function showResult(nums,info,isAI){
+  var numsSorted=nums.slice().sort(function(a,b){return a-b;});
+  var proofs=info.proofs||[];
+  var topProofs=proofs.slice(0,5);
   var ballsStr='';for(var i=0;i<numsSorted.length;i++){ballsStr+=ballHTML(numsSorted[i]);}
   var gradeLabel=isAI?'🤖 AI 최적 추천':'🎯 '+info.grade+'등급 추천';
   var numsStr=numsSorted.join(',');
-var html='<div class="result-card"><div class="result-title">'+gradeLabel+' ('+info.found.count+'회 출현 패턴)</div><div class="result-balls">'+ballsStr+'</div><div style="text-align:center;margin-bottom:8px"><span class="result-badge grade-'+info.grade+'" style="font-size:12px">'+info.grade+'등급</span><span class="result-badge">5등 '+info.m3+'회</span><span class="result-badge">4등 '+info.m4+'회</span><span class="result-badge">3등 '+info.m5+'회</span></div><span class="result-badge green">✅ 과거 1등 당첨번호와 중복 없음</span><div class="result-proof"><div style="font-size:12px;color:#888;margin-bottom:6px">📋 근거 (상위 '+topProofs.length+'건)</div>'+proofHTML+'</div><div class="result-actions"><button class="btn btn-save" onclick="saveMyNumber(['+numsStr+'],\''+info.grade+'\',\''+info.key.replace(/'/g,"\\'")+'\')">💾 저장</button><button class="btn btn-retry" onclick="selectGrade(\''+(isAI?'AI':info.grade)+'\')">🔄 다시 생성</button></div><button onclick="shareKakao(['+numsStr+'],\''+info.grade+'\')" style="margin-top:10px;padding:12px 20px;background:#FEE500;border:none;border-radius:10px;color:#000;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">💬 카카오톡으로 공유하기</button><button onclick="window.open(\'https://www.dhlottery.co.kr/\',\'_blank\')" style="margin-top:8px;padding:12px 20px;background:linear-gradient(135deg,#0066cc,#0052a3);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">🎰 동행복권에서 바로 구매하기</button></div>';
-document.getElementById('recommendResult').innerHTML=html;
-document.getElementById('recommendResult').scrollIntoView({behavior:'smooth',block:'center'});
+  var html='<div class="result-card"><div class="result-title">'+gradeLabel+' ('+info.found.count+'회 출현 패턴)</div><div class="result-balls">'+ballsStr+'</div>'+comboSummaryHTML(numsSorted)+'<div style="text-align:center;margin-bottom:8px"><span class="result-badge grade-'+info.grade+'" style="font-size:12px">'+info.grade+'등급</span><span class="result-badge">5등 '+info.m3+'회</span><span class="result-badge">4등 '+info.m4+'회</span><span class="result-badge">3등 '+info.m5+'회</span></div><span class="result-badge green">✅ 과거 1등 당첨번호와 중복 없음</span><div class="result-proof"><div style="font-size:12px;color:#888;margin-bottom:6px">📋 근거 (상위 '+topProofs.length+'건)</div>'+compactProofHTML(topProofs,5)+'</div><div class="result-actions"><button class="btn btn-save" onclick="saveMyNumber(['+numsStr+'],\''+info.grade+'\',\''+info.key+'\')">💾 저장</button><button class="btn btn-retry" onclick="selectGrade(\''+(isAI?'AI':info.grade)+'\')">🔄 다시 생성</button><button class="btn btn-kakao-share" onclick="selectGrade5(\''+(isAI?'AI':info.grade)+'\')">🎟️ 5게임</button></div><button onclick="shareKakao(['+numsStr+'],\''+info.grade+'\')" style="margin-top:10px;padding:12px 20px;background:#FEE500;border:none;border-radius:10px;color:#000;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">💬 카카오톡으로 공유하기</button><button onclick="window.open(\'https://www.dhlottery.co.kr/\',\'_blank\')" style="margin-top:8px;padding:12px 20px;background:linear-gradient(135deg,#0066cc,#0052a3);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">🎰 동행복권에서 바로 구매하기</button></div>';
+  document.getElementById('recommendResult').innerHTML=html;
+  document.getElementById('recommendResult').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+// ============ 5게임 결과 표시 ============
+function showMultiResult(games, gradeLabel, isAI, grade){
+  lastGames=[];
+  var html='<div class="card" style="border-color:#2f2f5a">';
+  html+='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:14px;font-weight:800;color:#fff">🎟️ 5게임(1장) 추천</div><span class="result-badge grade-'+grade+'" style="font-size:11px">'+gradeLabel+'</span></div>';
+  html+='<div style="font-size:10px;color:#888;margin-bottom:10px;text-align:center">고정수/제외수·정밀 통계 필터 반영 · 과거 1등 조합과 중복 없음</div>';
+  for(var i=0;i<games.length;i++){
+    var g=games[i];
+    var numsSorted=g.nums.slice().sort(function(a,b){return a-b;});
+    var balls='';for(var b=0;b<numsSorted.length;b++){balls+=ballHTML(numsSorted[b]);}
+    html+='<div class="game-card"><div class="game-head"><span class="game-no">게임 '+(i+1)+'</span><span style="font-size:10px;color:#888">'+g.info.grade+'등급 · 패턴 '+g.info.patternCount+'회 출현</span></div>';
+    html+='<div class="game-balls">'+balls+'</div>';
+    html+=comboSummaryHTML(numsSorted);
+    html+='<div class="game-meta">과거 성적: 5등 '+g.info.m3+'회 · 4등 '+g.info.m4+'회 · 3등 '+g.info.m5+'회</div>';
+    html+='<div class="game-proof-toggle" onclick="toggleGameProof('+i+')">📋 당첨 근거 보기</div>';
+    html+='<div class="game-proof" id="gameProof_'+i+'">'+compactProofHTML(g.info.proofs,3)+'</div>';
+    html+='<div class="game-actions"><button class="btn btn-save" onclick="saveGameAt('+i+')">💾 게임 '+(i+1)+' 저장</button></div>';
+    html+='</div>';
+    lastGames.push({nums:numsSorted,grade:g.info.grade,key:g.info.key,info:g.info});
+  }
+  if(games.length<5){
+    html+='<div style="font-size:11px;color:#fbbf24;text-align:center;margin-bottom:10px">⚠️ 조건을 만족하는 조합이 '+games.length+'게임만 생성되었습니다. 다시 시도해주세요.</div>';
+  }
+  html+='<div class="multi-actions"><button class="btn btn-save-all" onclick="saveAllGames()">💾 5게임 전체 저장</button><button class="btn btn-share-kakao" onclick="shareKakaoGames()">💬 5게임 요약 공유</button></div>';
+  html+='<button onclick="window.open(\'https://www.dhlottery.co.kr/\',\'_blank\')" style="margin-top:8px;padding:12px 20px;background:linear-gradient(135deg,#0066cc,#0052a3);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;width:100%">🎰 동행복권에서 바로 구매하기</button>';
+  html+='</div>';
+  var el=document.getElementById('recommendResult');
+  el.innerHTML=html;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function saveGameAt(i){
+  if(!lastGames[i]) return;
+  var g=lastGames[i];
+  saveMyNumber(g.nums, g.grade, g.key);
+}
+
+function saveAllGames(){
+  if(!currentUserInfo){
+    document.getElementById('loginModal').classList.add('show');
+    var m=document.getElementById('loginMsg');
+    m.textContent='5게임을 저장하려면 로그인이 필요해요! 로그인하면 당첨 여부도 자동 확인해드려요 🎯';
+    m.style.color='#a78bfa';
+    return;
+  }
+  if(!lastGames||lastGames.length===0){ showToast('저장할 게임이 없습니다'); return; }
+  var n=0;
+  for(var i=0;i<lastGames.length;i++){
+    if(saveMyNumber(lastGames[i].nums, lastGames[i].grade, lastGames[i].key, true)) n++;
+  }
+  showToast(n+'게임이 저장되었습니다!');
+}
 
 // ============ 내 번호 저장 ============
-function saveMyNumber(nums,grade,patternKey){
-if(!currentUserInfo){
-  document.getElementById('loginModal').classList.add('show');
-  document.getElementById('loginMsg').textContent='번호를 저장하려면 로그인이 필요해요! 로그인하면 당첨 여부도 자동 확인해드려요 🎯';
-  document.getElementById('loginMsg').style.color='#a78bfa';
-  return;
-}
+function saveMyNumber(nums,grade,patternKey,silent){
+  if(!currentUserInfo){
+    document.getElementById('loginModal').classList.add('show');
+    var msg=document.getElementById('loginMsg');
+    msg.textContent='번호를 저장하려면 로그인이 필요해요! 로그인하면 당첨 여부도 자동 확인해드려요 🎯';
+    msg.style.color='#a78bfa';
+    return false;
+  }
   var now=new Date();
-  var id='num_'+Date.now();
+  var id='num_'+Date.now()+'_'+Math.floor(Math.random()*900+100);
   var entry={
     id:id, numbers:nums, grade:grade, patternKey:patternKey,
     date:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),
@@ -1078,10 +1548,11 @@ if(!currentUserInfo){
   };
   myNumbers.unshift(entry);
   showMyNumbers();showScoreboard();
-  showToast('번호가 저장되었습니다!');
+  if(!silent) showToast('번호가 저장되었습니다!');
   if(firebaseLoaded && currentUserInfo){
     window.fb.setDoc(window.fb.doc(window.fb.db,'users',currentUserInfo.uid,'numbers',id),entry);
   }
+  return true;
 }
 
 function deleteMyNumber(id){
@@ -1222,6 +1693,13 @@ function showToast(msg){
 
 // ============ 전체 새로고침 ============
 function refreshAll(){
+  if(allData.length>0){
+    buildDrawMasks();
+    buildWonSet();
+    refreshNumClasses();
+    patternByKey=null;
+    patternByKeyCount=-1;
+  }
   showLastDraws();
   showScoreboard();
   showAITopCard();
@@ -1230,7 +1708,8 @@ function refreshAll(){
   showPatternAnalysis();
   showHotNumbers();
   showRecentData();
- showHitHistory();
+  showHitHistory();
+  renderNumGrid();
 }
 // ============ 공지사항 & 배너 로드 ============
 async function loadNoticeAndBanner(){
@@ -1582,11 +2061,48 @@ function shareKakao(nums, grade){
     ]
   });
 }
+// ===== 5게임 카카오톡 공유 =====
+function shareKakaoGames(){
+  if(!kakaoLoaded){
+    showToast('카카오 SDK 로딩중입니다. 잠시 후 다시 시도해주세요.');
+    return;
+  }
+  if(!lastGames || lastGames.length===0){ showToast('먼저 5게임을 생성해주세요'); return; }
+  var nextRound = allData.length>0 ? allData[allData.length-1].round + 1 : '???';
+  var lines=[];
+  for(var i=0;i<lastGames.length;i++){
+    var s=lastGames[i].nums.slice().sort(function(a,b){return a-b;});
+    var a=comboAnalysis(s);
+    lines.push((i+1)+'게임: '+s.join(', ')+' (합 '+a.sum+' · 홀'+a.odd+':'+a.even+')');
+  }
+  Kakao.Share.sendDefault({
+    objectType: 'feed',
+    content: {
+      title: '🎟️ AI 로또 5게임 추천 (제 ' + nextRound + '회)',
+      description: lines.join('\n') + '\n\n과거 당첨 패턴 분석 기반 추천 번호입니다.',
+      imageUrl: 'https://jihoon0304-jaden.github.io/og-image.png',
+      link: {
+        mobileWebUrl: 'https://jihoon0304-jaden.github.io/',
+        webUrl: 'https://jihoon0304-jaden.github.io/'
+      }
+    },
+    buttons: [
+      {
+        title: '나도 5게임 받기',
+        link: {
+          mobileWebUrl: 'https://jihoon0304-jaden.github.io/',
+          webUrl: 'https://jihoon0304-jaden.github.io/'
+        }
+      }
+    ]
+  });
+}
+
 // ===== 마감 카운트다운 =====
 function updateCountdown(){
   var now = new Date();
   var nextDraw = new Date(now);
-  nextDraw.setHours(20,45,0,0);
+  nextDraw.setHours(20,35,0,0);
   var day = nextDraw.getDay();
   var diff = (6 - day + 7) % 7;
   if(diff === 0 && now >= nextDraw) diff = 7;
