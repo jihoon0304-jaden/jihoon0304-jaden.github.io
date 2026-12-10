@@ -645,8 +645,16 @@ async function loadFirebase(){
      loadNoticeAndBanner();
   } catch(e){
     console.log('Firebase 로드 실패 (오프라인 모드):', e.message);
-    document.getElementById('syncStatus').textContent='⚠️ 오프라인 모드 (로컬 데이터만 사용)';
+    if(!currentUserInfo){ showDataStatus(); } else { document.getElementById('syncStatus').textContent='⚠️ 오프라인 모드 (로컬 데이터만 사용)'; }
   }
+}
+
+// ============ 데이터 상태 표시 (비로그인: 최신 로컬 데이터 안내) ============
+function showDataStatus(){
+  var el = document.getElementById('syncStatus');
+  if(!el) return;
+  var last = (typeof allData!=='undefined' && allData.length) ? allData[allData.length-1].round : 0;
+  el.textContent = last ? ('✅ 최신 데이터 기준 (' + last + '회 반영)') : '✅ 기본 데이터 사용중';
 }
 
 // ============ 카카오 로드 ============
@@ -807,7 +815,7 @@ async function loadFromFirebase(){
     document.getElementById('syncStatus').textContent='✅ 데이터 동기화 완료 (총 '+allData.length+'회)';
   }catch(e){
     console.log('Firebase 데이터 로드 실패:', e.message);
-    document.getElementById('syncStatus').textContent='⚠️ 동기화 실패 (로컬 데이터 사용중)';
+    showDataStatus();
   }
 }
 
@@ -824,6 +832,7 @@ async function loadMyNumbersFromFirebase(){
     checkMyMatches();
   }catch(e){
     console.log('내 번호 로드 실패:', e.message);
+    document.getElementById('syncStatus').textContent='⚠️ 저장한 번호 동기화 실패 (잠시 후 다시 시도해 주세요)';
   }
 }
 

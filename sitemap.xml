@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://jihoon0304-jaden.github.io/board.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://jihoon0304-jaden.github.io/terms.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
